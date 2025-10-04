@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <script>
+    function playGame() {
+      const randomNumber = Math.floor(Math.random() * 10) + 1;
+      console.log(randomNumber)
+      let guess;
+      let attempts = 0;
+
+      alert("Welcome to the Number Guessing Game! \n Guess a number between 1 and 10.");
+
+      while (true) {
+        guess = prompt("Enter your Number");
+
+
+        if (guess === null) {
+          alert("Game End!!!");
+          return;
+        }
+
+
+        guess = Number(guess);
+
+        if (!guess || guess < 1 || guess > 10) {
+          alert("enter number between 1 and 10.");
+          continue;
+        }
+
+        attempts++;
+
+       
+        if (guess === randomNumber) {
+          alert(` Correct! The number was ${randomNumber}.\n attempts: ${attempts}`);
+          break;
+        } else if (guess < randomNumber) {
+          alert("Number is incorrect Try again.");
+         }else {
+          alert("Number is incorrect Try again.");
+         }
+      }
+
+      const playAgain = confirm("you can play again?");
+      if (playAgain) {
+        playGame();
+      } else {
+        alert("Thanks for playing!");
+      }
+    }
+    
+    playGame();
+  </script>
+</body>
+</html>
